@@ -1,20 +1,12 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
-
-const User = sequelize.define('users', {
-  name: {
-    type: DataTypes.STRING(255),
-    allowNull: false
-  },
-  email: {
-    type: DataTypes.STRING(255),
-    allowNull: false,
-    unique: true
-  },
-  situationId: {
-    type: DataTypes.INTEGER,
-    allowNull: false
-  }
-});
+class User {
+  /** @type {number} */ id;
+  /** @type {string} */ name;
+  /** @type {string} */ email;
+  /** @type {string} */ password;
+  /** @type {string | null} */ recoverPassword;
+  /** @type {number} */ situationId;
+  /** @type {Date} */ createdAt;
+  /** @type {Date} */ updatedAt;
+}
 
 module.exports = User;

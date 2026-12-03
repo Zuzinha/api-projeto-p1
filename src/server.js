@@ -1,15 +1,16 @@
+const { AppDataSource } = require('./config/data-source');
 const app = require('./app');
-const { sequelize } = require('./models');
 
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
-sequelize.sync({ alter: true })
+AppDataSource.initialize()
   .then(() => {
-    console.log('Banco de dados sincronizado com sucesso.');
+    console.log('Conexão com o banco de dados realizada com sucesso.');
     app.listen(PORT, () => {
-      console.log(`Servidor rodando em http://localhost:${PORT}`);
+      console.log(`Servidor rodando em http://localhost:${PORT}/api`);
     });
   })
   .catch((err) => {
-    console.error('Erro na conexão com o banco de dados:', err);
+    console.error('Erro ao conectar com o banco de dados:', err.message);
+    process.exit(1);
   });

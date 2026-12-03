@@ -1,21 +1,28 @@
 {
   "name": "projeto-p1_baiao",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "migration:run": "typeorm migration:run -d src/config/data-source.js",
+    "migration:revert": "typeorm migration:revert -d src/config/data-source.js",
+    "migration:show": "typeorm migration:show -d src/config/data-source.js",
+    "migration:create": "typeorm migration:create -o",
+    "seed": "node src/seeds/index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "API REST em Node.js/Express com TypeORM e MySQL - Projeto P1",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "mysql2": "^3.24.4",
-    "sequelize": "^6.37.8"
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^1.1.4"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

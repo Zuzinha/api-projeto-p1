@@ -1,11 +1,8 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
-
-const ProductSituation = sequelize.define('product_situations', {
-  name: {
-    type: DataTypes.STRING(255),
-    allowNull: false
-  }
-});
+class ProductSituation {
+  /** @type {number} */ id;
+  /** @type {string} */ name;
+  /** @type {Date} */ createdAt;
+  /** @type {Date} */ updatedAt;
+}
 
 module.exports = ProductSituation;
